@@ -1,0 +1,41 @@
+# Training configuration for scripts/train.py. Every key is an option of that script,
+# written with underscores; anything given on the command line wins. The reference
+# motion is not set here: pass --motion, or add a `motion:` line.
+#
+#     python3 scripts/train.py --config configs/train.yaml --motion <motion.npz>
+
+# Environments, split evenly among the terrain tiles.
+num_envs: 8192
+# Terrain tiles trained on at once; the first cycle_phases of them are reference tiles.
+members: 64
+# Learning iterations of the imitation policy.
+max_iterations: 12000
+# Seed of the environment, the policy and the sculptor.
+seed: 0
+
+# Terrain sample spacing, metres.
+spacing: 0.08
+
+# Objective cost of a tile's mean height.
+low_weight: 0.2
+# Objective cost of local extrema of the surface.
+flat_weight: 1.0
+# Objective cost of moving the ground per window.
+edit_weight: 0.02
+# Objective weight of contacts landing where the reference motion puts them.
+mimic_weight: 1.0
+
+# Windows a tile may score below its best surface before it reverts to it.
+guard_patience: 2
+
+# Learning iterations per terrain window.
+cycle_iterations: 96
+# Phase groups with offset windows; some group's window closes every cycle_iterations / cycle_phases iterations.
+cycle_phases: 8
+# Sweeps of every tile (cycle_iterations each) between consolidations onto the best surface.
+consolidate_every: 10
+
+# Device of the sculptor's surfaces, evidence and networks.
+terrain_device: "cuda:0"
+# Run the sculptor's update on a worker thread while the simulation goes on.
+background_terrain_update: true

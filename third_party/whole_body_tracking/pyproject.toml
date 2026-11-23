@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whole_body_tracking"
+version = "0.1.0"
+description = "Trimmed copy of BeyondMimic whole-body tracking: the G1 tracking task and the G1 description it loads"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENCE"]
+requires-python = ">=3.10"
+
+[project.urls]
+Homepage = "https://github.com/HybridRobotics/whole_body_tracking"
+
+[tool.setuptools]
+include-package-data = false
+packages = [
+    "whole_body_tracking",
+    "whole_body_tracking.assets",
+    "whole_body_tracking.robots",
+    "whole_body_tracking.tasks",
+    "whole_body_tracking.tasks.tracking",
+    "whole_body_tracking.tasks.tracking.config",
+    "whole_body_tracking.tasks.tracking.config.g1",
+    "whole_body_tracking.tasks.tracking.config.g1.agents",
+    "whole_body_tracking.tasks.tracking.mdp",
+]
+
+[tool.setuptools.package-data]
+"whole_body_tracking.assets" = [
+    "unitree_description/urdf/g1/main.urdf",
+    "unitree_description/meshes/g1/*.STL",
+]
