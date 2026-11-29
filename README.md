@@ -118,36 +118,9 @@ side, must fit inside it.
 
 ## Sample motion
 
-`data/upstairs.npy` is a 10 s raw motion in the `.npy` format above, at 50 Hz. A person walks to a short staircase,
-climbs two steps of about 0.14 m each, and walks on along the landing.
-
-It comes from sequence `double-stairs_lee_01` of [EgoHTR](https://huggingface.co/datasets/leggedrobotics/egohtr)
-(Brandes et al., 2026), specifically from the dataset's G1 retargeting (`retargeted/g1_gmr_isaaclab`). EgoHTR is
-licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the sample is shared under the same
-licence.
-
-Changes from the source:
-
-- two invalid frames dropped;
-- resampled from 30 Hz to 50 Hz (positions and joint angles linearly, the root orientation by slerp);
-- root quaternion reordered from `wxyz` to `xyzw`;
-- translated so that the lowest foot point rests at z = 0 and the horizontal range of the root over the whole
-  sequence is centred on the origin;
-- cut to seconds 1 to 11 of the sequence, which is the ascent only (the sequence goes on to step back down).
-
-If you use the sample, please cite EgoHTR:
-
-```bibtex
-@misc{brandes2026egohtregocentric4ddemonstrations,
-      title={EgoHTR: Egocentric 4D Demonstrations of Human Terrain Traversal},
-      author={Alex Brandes and Haig Conti Georges Sajelian and Manthan Patel and Dominik Hollidt and Chenhao Li and Matthias Heyrman and Oliver Hausdoerfer and Manuel Kaufmann and Xi Wang and Jonas Frey and Angela P. Schoellig and Christian Holz and Marc Pollefeys and Marco Hutter},
-      year={2026},
-      eprint={2607.13472},
-      archivePrefix={arXiv},
-      primaryClass={cs.RO},
-      url={https://arxiv.org/abs/2607.13472},
-}
-```
+`data/upstairs.npy` is a 25.8 s raw motion in the `.npy` format above, at 50 Hz. A person walks up two flights of
+stairs with a landing between them; the pelvis rises about 2.4 m in all. We recorded it ourselves with an Xsens
+inertial motion-capture suit and retargeted it to the G1 with our own retargeting pipeline.
 
 ## Training
 
