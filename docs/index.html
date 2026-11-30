@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mimic-T-Gen learns a support surface and a humanoid tracking policy from motion alone. Watch the simulated robot and compare the inferred terrain with a held-out scan.">
+  <title>Terrain-as-Mimic | Mimic-T-Gen</title>
+  <link rel="icon" href="assets/steps.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/bulma.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="teaser.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <header class="hero">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 class="title is-1 publication-title" id="title">Terrain-as-Mimic: Co-Optimization of Terrain and Policy for Multi-Contact Physics-Based Humanoid Motion Imitation</h1>
+              <p class="is-size-5 publication-authors byline">
+                <span class="author-block">Yifei Zhao<sup>*</sup>,</span>
+                <span class="author-block">Qiwen Xiao<sup>*</sup>,</span>
+                <span class="author-block">Haozhe Xu,</span>
+                <span class="author-block">Wenhao Feng,</span>
+                <span class="author-block">Chenhui Dong,</span>
+                <span class="author-block">Zhen Yin,</span>
+                <span class="author-block">Zhipeng Wang<sup>&dagger;</sup>,</span>
+                <span class="author-block">Bin He<sup>&dagger;</sup></span>
+              </p>
+              <p class="is-size-5 publication-authors">Tongji University<br>Preprint, 2026</p>
+              <p class="eql-cntrb"><sup>*</sup> Equal contribution &nbsp; <sup>&dagger;</sup> Corresponding authors</p>
+              <nav class="publication-links" aria-label="Project resources">
+                <a class="button is-normal is-rounded is-dark" href="assets/terrain-as-mimic.pdf" aria-label="Paper (PDF)">
+                  <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 13h8 M8 17h6"/></svg></span><span>Paper</span>
+                </a>
+                <a class="button is-normal is-rounded is-dark" href="#teaser">
+                  <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></span><span>Video</span>
+                </a>
+                <a class="button is-normal is-rounded is-dark" href="#results">
+                  <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v17h18 M7 16v-4 M12 16V9 M17 16V5"/></svg></span><span>Results</span>
+                </a>
+                <a class="button is-normal is-rounded is-dark" href="#citation">
+                  <span class="icon" aria-hidden="true">{ }</span><span>BibTeX</span>
+                </a>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero teaser" id="teaser" aria-label="Featured motion rollouts">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <div class="motion-tabs" role="tablist" aria-label="Featured motions" hidden>
+            <button type="button" role="tab" id="tab-stairs" aria-controls="panel-stairs" aria-selected="true">Stair ascent <small>25.8 s</small></button>
+            <button type="button" role="tab" id="tab-vault" aria-controls="panel-vault" aria-selected="false">Speed vault <small>5.8 s</small></button>
+            <button type="button" role="tab" id="tab-platform" aria-controls="panel-platform" aria-selected="false">Platform <small>9.0 s</small></button>
+            <button type="button" role="tab" id="tab-sofa" aria-controls="panel-sofa" aria-selected="false">Sofa sitting <small>15.9 s</small></button>
+            <button type="button" role="tab" id="tab-lying" aria-controls="panel-lying" aria-selected="false">Lying down <small>9.9 s</small></button>
+          </div>
+          <div id="panel-stairs" role="tabpanel" aria-labelledby="tab-stairs">
+            <figure>
+              <video controls playsinline loop preload="none" width="1120" height="630" poster="assets/stair-ascent.webp" aria-label="Stair ascent on learned terrain" aria-describedby="stair-caption">
+                <source src="assets/stair-ascent.mp4" type="video/mp4">
+                <a href="assets/stair-ascent.mp4">Download the stair ascent video</a>.
+              </video>
+              <figcaption class="subtitle has-text-centered" id="stair-caption"><strong>Stair ascent.</strong> The G1 follows the full two-flight stair motion, including the turn on the landing. No stair model or scene scan is supplied.</figcaption>
+            </figure>
+          </div>
+          <div id="panel-vault" role="tabpanel" aria-labelledby="tab-vault">
+            <figure>
+              <video controls playsinline loop preload="none" width="1120" height="630" poster="assets/speed-vault.webp" aria-label="Speed vault on learned terrain" aria-describedby="vault-caption">
+                <source src="assets/speed-vault.mp4" type="video/mp4">
+                <a href="assets/speed-vault.mp4">Download the speed vault video</a>.
+              </video>
+              <figcaption class="subtitle has-text-centered" id="vault-caption"><strong>Speed vault.</strong> The G1 reaches the obstacle with one hand and tucks its legs to pass over the inferred support.</figcaption>
+            </figure>
+          </div>
+          <div id="panel-platform" role="tabpanel" aria-labelledby="tab-platform">
+            <figure>
+              <video controls playsinline loop preload="none" width="1120" height="630" poster="assets/platform-steps.webp" aria-label="Stepping onto and off a platform" aria-describedby="platform-caption">
+                <source src="assets/platform-steps.mp4" type="video/mp4">
+                <a href="assets/platform-steps.mp4">Download the platform video</a>.
+              </video>
+              <figcaption class="subtitle has-text-centered" id="platform-caption"><strong>Platform step.</strong> The G1 steps up, stands on the raised surface and returns to the floor.</figcaption>
+            </figure>
+          </div>
+          <div id="panel-sofa" role="tabpanel" aria-labelledby="tab-sofa">
+            <figure>
+              <video controls playsinline loop preload="none" width="1120" height="630" poster="assets/sofa-sit.webp" aria-label="Sitting on an inferred seat" aria-describedby="sofa-caption">
+                <source src="assets/sofa-sit.mp4" type="video/mp4">
+                <a href="assets/sofa-sit.mp4">Download the sofa sitting video</a>.
+              </video>
+              <figcaption class="subtitle has-text-centered" id="sofa-caption"><strong>Sitting on a sofa.</strong> The surface supports the robot's pelvis where the recorded person sat, without a model of the sofa.</figcaption>
+            </figure>
+          </div>
+          <div id="panel-lying" role="tabpanel" aria-labelledby="tab-lying">
+            <figure>
+              <video controls playsinline loop preload="none" width="1120" height="630" poster="assets/lying-down.webp" aria-label="Lying down on learned terrain" aria-describedby="lying-caption">
+                <source src="assets/lying-down.mp4" type="video/mp4">
+                <a href="assets/lying-down.mp4">Download the lying-down video</a>.
+              </video>
+              <figcaption class="subtitle has-text-centered" id="lying-caption"><strong>Lying down.</strong> The inferred surface supports the robot along its body rather than only under its feet.</figcaption>
+            </figure>
+          </div>
+          <p class="has-text-centered mt-4"><a href="#egohtr">EgoHTR scan comparisons &darr;</a> &nbsp;&middot;&nbsp; <a href="#nymeria">Nymeria+ rollouts &darr;</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero is-light" aria-labelledby="abstract-title">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3" id="abstract-title">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>Motion capture records a person climbing stairs or sitting down, but not the surfaces that carried their weight. We introduce <strong>Mimic-T-Gen</strong>, which jointly learns a support surface and a humanoid imitation policy from the motion alone. Physical execution reveals where support is missing or a limb needs clearance. As the terrain changes, the policy can learn an alternative foothold rather than failing at the reference one.</p>
+              <p>Across 75.2 hours of Nymeria+ and LAFAN1 obstacle motion, this process produces <strong>Mimic-T-Data</strong>: clips paired with sculpted terrains, specialist policies and contact labels voted across rollouts. Using these pairs to adapt the pretrained SONIC tracker improves its ability to follow unseen motions on uneven ground.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-title">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered" id="method-title">Method</h2>
+        <figure>
+          <a href="assets/method.webp" aria-label="Open the method figure at full resolution">
+            <img src="assets/method.webp" width="1944" height="496" loading="lazy" alt="Flat ground leaves the body unsupported. The two policies reshape support and clearance; simulated contacts label the motion and help adapt a general tracker.">
+          </a>
+          <figcaption>A low foot can be bearing weight or swinging past an obstacle. Starting from the highest surface the recorded body clears, a PPO policy practices the motion. A slower SAC policy uses tracking and contact feedback to raise missing supports and carve space for swinging limbs.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section hero is-light" id="results" aria-labelledby="results-title">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered" id="results-title">Results</h2>
+        <section id="egohtr" aria-labelledby="egohtr-title">
+          <h3 class="title is-4" id="egohtr-title">EgoHTR: simulation and held-out scans</h3>
+          <div class="content">
+            <p>We withheld the laser scans for 22.5 minutes of EgoHTR motion. Under a supported foot, the inferred surface differed from the scan by a median of <strong>2.3&nbsp;cm</strong>. Simulated foot-contact labels agreed with scan-based labels at <strong>0.975 F1</strong>.</p>
+            <p id="scan-caption"><strong>Left:</strong> the policy moves on the inferred terrain in physics simulation. <strong>Right:</strong> the reference motion is drawn in the held-out scan, not simulated. The first five comparisons run from the first to the last frame of each segment.</p>
+          </div>
+          <div class="motion-tabs" role="tablist" aria-label="EgoHTR comparisons" hidden>
+            <button type="button" role="tab" id="tab-parkour" aria-controls="panel-parkour" aria-selected="true">Parkour <small>48.4 s</small></button>
+            <button type="button" role="tab" id="tab-double-stairs" aria-controls="panel-double-stairs" aria-selected="false">Double stairs <small>22.3 s</small></button>
+            <button type="button" role="tab" id="tab-stones" aria-controls="panel-stones" aria-selected="false">Stepping stones <small>23.1 s</small></button>
+            <button type="button" role="tab" id="tab-high-platforms" aria-controls="panel-high-platforms" aria-selected="false">High platforms <small>28.5 s</small></button>
+            <button type="button" role="tab" id="tab-rocky-path" aria-controls="panel-rocky-path" aria-selected="false">Rocky path <small>27.7 s</small></button>
+            <button type="button" role="tab" id="tab-box-detail" aria-controls="panel-box-detail" aria-selected="false">Box step (detail) <small>7 s</small></button>
+          </div>
+          <div id="panel-parkour" role="tabpanel" aria-labelledby="tab-parkour">
+            <figure>
+              <video controls playsinline loop preload="none" width="1536" height="432" poster="assets/egohtr-parkour.webp" aria-labelledby="parkour-caption" aria-describedby="scan-caption">
+                <source src="assets/egohtr-parkour.mp4" type="video/mp4">
+                <a href="assets/egohtr-parkour.mp4">Download the parkour comparison</a>.
+              </video>
+              <figcaption id="parkour-caption"><strong>Parkour.</strong> Follow the G1 along the obstacle course as its feet move between the floor and raised supports.</figcaption>
+            </figure>
+          </div>
+          <div id="panel-double-stairs" role="tabpanel" aria-labelledby="tab-double-stairs">
+            <figure>
+              <video controls playsinline loop preload="none" width="1536" height="432" poster="assets/egohtr-double-stairs.webp" aria-labelledby="double-stairs-caption" aria-describedby="scan-caption">
+                <source src="assets/egohtr-double-stairs.mp4" type="video/mp4">
+                <a href="assets/egohtr-double-stairs.mp4">Download the double-stairs comparison</a>.
+              </video>
+              <figcaption id="double-stairs-caption"><strong>Double stairs.</strong> Compare the elevation under each foot with the steps in the scan.</figcaption>
+            </figure>
+          </div>
+          <div id="panel-stones" role="tabpanel" aria-labelledby="tab-stones">
+            <figure>
+              <video controls playsinline loop preload="none" width="1536" height="432" poster="assets/egohtr-stepping-stones.webp" aria-labelledby="stones-caption" aria-describedby="scan-caption">
+                <source src="assets/egohtr-stepping-stones.mp4" type="video/mp4">
+                <a href="assets/egohtr-stepping-stones.mp4">Download the stepping-stones comparison</a>.
+              </video>
+              <figcaption id="stones-caption"><strong>Stepping stones.</strong> The scanned stones are separate objects; the simulator only needs a surface that supports the footfalls.</figcaption>
+            </figure>
+          </div>
+          <div id="panel-high-platforms" role="tabpanel" aria-labelledby="tab-high-platforms">
+            <figure>
+              <video controls playsinline loop preload="none" width="1536" height="432" poster="assets/egohtr-high-platforms.webp" aria-labelledby="high-platforms-caption" aria-describedby="scan-caption">
+                <source src="assets/egohtr-high-platforms.mp4" type="video/mp4">
+                <a href="assets/egohtr-high-platforms.mp4">Download the high-platform comparison</a>.
+              </video>
+              <figcaption id="high-platforms-caption"><strong>High platforms.</strong> The side-by-side views show the approach to the raised objects as well as the climb.</figcaption>
+            </figure>
+          </div>
+          <div id="panel-rocky-path" role="tabpanel" aria-labelledby="tab-rocky-path">
+            <figure>
+              <video controls playsinline loop preload="none" width="1536" height="432" poster="assets/egohtr-rocky-path.webp" aria-labelledby="rocky-path-caption" aria-describedby="scan-caption">
+                <source src="assets/egohtr-rocky-path.mp4" type="video/mp4">
+                <a href="assets/egohtr-rocky-path.mp4">Download the rocky-path comparison</a>.
+              </video>
+              <figcaption id="rocky-path-caption"><strong>Rocky path.</strong> The robot follows uneven ground rather than a regular flight of steps.</figcaption>
+            </figure>
+          </div>
+          <div id="panel-box-detail" role="tabpanel" aria-labelledby="tab-box-detail">
+            <figure>
+              <video controls playsinline loop preload="none" width="1536" height="432" poster="assets/held-out-scan.webp" aria-labelledby="box-detail-caption" aria-describedby="scan-caption">
+                <source src="assets/held-out-scan.mp4" type="video/mp4">
+                <a href="assets/held-out-scan.mp4">Download the box climb detail</a>.
+              </video>
+              <figcaption id="box-detail-caption"><strong>Box step.</strong> A short detail of the climb shown in the paper.</figcaption>
+            </figure>
+          </div>
+          <p class="motion-credit mt-4">Motion and scans: <a href="https://huggingface.co/datasets/leggedrobotics/egohtr">EgoHTR</a>, Brandes et al. (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). We cropped and rendered the scans for these comparisons.</p>
+        </section>
+        <section id="nymeria" aria-labelledby="nymeria-title">
+          <h3 class="title is-4 mt-6" id="nymeria-title">Nymeria+ motion gallery</h3>
+          <div class="content">
+            <p>The main view shows the G1 moving on terrain inferred from motion alone. The lower-right inset shows what the participant saw through their head-mounted Aria camera at the same time. The footage is shown for comparison; it is not an input to the terrain solver.</p>
+          </div>
+          <div class="nymeria-grid">
+            <figure>
+              <video controls playsinline loop preload="none" width="960" height="540" poster="assets/nymeria-uphill.webp" aria-labelledby="nymeria-uphill-caption">
+                <source src="assets/nymeria-uphill.mp4" type="video/mp4">
+                <a href="assets/nymeria-uphill.mp4">Download the uphill video</a>.
+              </video>
+              <figcaption id="nymeria-uphill-caption"><strong>Hiking uphill</strong> &middot; 30 s</figcaption>
+            </figure>
+            <figure>
+              <video controls playsinline loop preload="none" width="960" height="540" poster="assets/nymeria-downhill.webp" aria-labelledby="nymeria-downhill-caption">
+                <source src="assets/nymeria-downhill.mp4" type="video/mp4">
+                <a href="assets/nymeria-downhill.mp4">Download the staircase video</a>.
+              </video>
+              <figcaption id="nymeria-downhill-caption"><strong>Down and up a staircase</strong> &middot; 56 s</figcaption>
+            </figure>
+            <figure>
+              <video controls playsinline loop preload="none" width="960" height="540" poster="assets/nymeria-sitting.webp" aria-labelledby="nymeria-sitting-caption">
+                <source src="assets/nymeria-sitting.mp4" type="video/mp4">
+                <a href="assets/nymeria-sitting.mp4">Download the sitting video</a>.
+              </video>
+              <figcaption id="nymeria-sitting-caption"><strong>Seated activity</strong> &middot; 20 s</figcaption>
+            </figure>
+            <figure>
+              <video controls playsinline loop preload="none" width="960" height="540" poster="assets/nymeria-stepped-descent.webp" aria-labelledby="nymeria-stepped-descent-caption">
+                <source src="assets/nymeria-stepped-descent.mp4" type="video/mp4">
+                <a href="assets/nymeria-stepped-descent.mp4">Download the stepped-descent video</a>.
+              </video>
+              <figcaption id="nymeria-stepped-descent-caption"><strong>Turning onto a stepped descent</strong> &middot; 20 s</figcaption>
+            </figure>
+          </div>
+          <p class="motion-credit mt-4">Motion and first-person footage: Meta's <a href="https://www.projectaria.com/datasets/nymeria/">Nymeria</a> (Ma et al.) and <a href="https://arxiv.org/abs/2603.18496">Nymeria+</a> (DeTone et al.), <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. We retargeted the motions to the G1 and paired our simulated rollouts with time-aligned excerpts of the original recordings.</p>
+        </section>
+        <h3 class="title is-4 mt-6">From specialist to general tracker</h3>
+        <div class="content">
+          <p>We adapted SONIC on 14.7 hours of Mimic-T-Data. On unseen terrain, conditioning the adapter on predicted contacts and pelvis position raises tracking success from 49.7% to 92.2% at the same training budget.</p>
+        </div>
+        <table class="table is-striped">
+          <caption>Success in 10-second windows on the terrain subset of a 1.9-hour held-out set. Adapted policies trained for 10,000 iterations; &plusmn; values are 95% confidence interval half-widths.</caption>
+          <thead><tr><th scope="col">Policy</th><th scope="col">Terrain success</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Frozen SONIC</th><td>8.1% &plusmn; 4.9</td></tr>
+            <tr><th scope="row">Unconditioned adapter</th><td>49.7% &plusmn; 9.1</td></tr>
+            <tr><th scope="row">SONIC-T</th><td><strong>92.2% &plusmn; 5.6</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="citation" aria-labelledby="citation-title">
+      <div class="container is-max-desktop content">
+        <h2 class="title is-3" id="citation-title">BibTeX</h2>
+        <pre><code>@unpublished{zhao2026terrainasmimic,
+  title  = {Terrain-as-Mimic: Co-Optimization of Terrain and Policy for Multi-Contact Physics-Based Humanoid Motion Imitation},
+  author = {Zhao, Yifei and Xiao, Qiwen and Xu, Haozhe and Feng, Wenhao and Dong, Chenhui and Yin, Zhen and Wang, Zhipeng and He, Bin},
+  year   = {2026},
+  note   = {Preprint}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-8 content">
+          <p>Page layout adapted from Eliahu Horwitz's <a href="https://github.com/eliahuhorwitz/Academic-project-page-template/tree/original-version">Academic Project Page Template</a>, based on the <a href="https://nerfies.github.io/">Nerfies</a> project page. The adapted layout is licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

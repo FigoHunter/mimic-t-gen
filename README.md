@@ -1,6 +1,12 @@
 # Mimic-T-Gen
 
-Training code for **Mimic-T-Gen: Co-Optimization of Terrain and Policy for Physics-Based Humanoid Motion Imitation**.
+Training code for **[Terrain-as-Mimic: Co-Optimization of Terrain and Policy for Multi-Contact Physics-Based Humanoid Motion Imitation](docs/assets/terrain-as-mimic.pdf)**.
+
+The [project page](docs/) uses the [classic Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template/tree/b2e6e09010f0feb72b115fe9cc6bcb9d1277047c), adapted from [Nerfies](https://nerfies.github.io/).
+The first player shows five individual actions, each at the full length of its source take.
+Under Results, the EgoHTR player has five full simulation/scan comparisons and a short box-step detail. Each of the four Nymeria+ takes pairs the simulated G1 with the participant's synchronized first-person footage in the lower-right corner.
+The layout is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); the included Bulma stylesheet has its own [MIT license](docs/assets/bulma.LICENSE.txt). To preview the page, preprint and videos from this repository, run
+`python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open <http://127.0.0.1:8000/>.
 
 Motion-only recordings of people climbing stairs, stepping onto boxes or sitting down carry no geometry of the scene
 they were recorded in. Mimic-T-Gen recovers an executable terrain for such a clip in physics simulation, without scene
