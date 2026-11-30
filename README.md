@@ -37,7 +37,7 @@ Tested on Linux x86_64 with one NVIDIA RTX 5090 and:
 | PyTorch | 2.10.0 (CUDA 12.8) | step 1 |
 | [Isaac Lab](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0-beta2) | 3.0.0-beta2 (git tag `v3.0.0-beta2`), with `isaaclab_newton` and `isaaclab_rl` | step 2 |
 | [Newton](https://github.com/newton-physics/newton) | 1.2.1 | step 2, pinned by `isaaclab_newton` |
-| MuJoCo, [MuJoCo-Warp](https://github.com/google-deepmind/mujoco_warp) | 3.8.1 | step 2, with Newton |
+| MuJoCo, [MuJoCo-Warp](https://github.com/google-deepmind/mujoco_warp) | 3.8.x | step 2, with Newton |
 | [Warp](https://github.com/NVIDIA/warp) | 1.13.0 | step 2, with Newton |
 | gymnasium | 1.2.1 | step 2 |
 | BeyondMimic (`whole_body_tracking`) | trimmed copy in `third_party/` | step 3 |
@@ -58,12 +58,14 @@ RSL-RL trains only the PPO imitation policy. The terrain sculptor's soft actor-c
    pip install -U torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
    ```
 
-2. Install Isaac Lab from the `v3.0.0-beta2` tag. The default install includes the Newton backend and `isaaclab_rl`:
+2. Install Isaac Lab from the `v3.0.0-beta2` tag with the Newton extra (the core install includes `isaaclab_newton`
+   and `isaaclab_rl`, and `newton` adds `newton[sim]` and the Newton viewer packages while skipping unrelated
+   optional submodules):
 
    ```bash
    git clone --branch v3.0.0-beta2 https://github.com/isaac-sim/IsaacLab.git
    cd IsaacLab
-   ./isaaclab.sh --install
+   ./isaaclab.sh --install newton
    ```
 
    Steps 1 and 2 follow the
@@ -77,8 +79,8 @@ RSL-RL trains only the PPO imitation policy. The terrain sculptor's soft actor-c
    pip install -e .
    ```
 
-   The second command installs `rsl-rl-lib==4.0.1`. Isaac Lab's default install brings rsl-rl-lib 5.0.1, which this
-   code has not been tested with; the pin replaces it.
+   The second command installs `rsl-rl-lib==4.0.1` and keeps `torch==2.10.0` (replacing `rsl-rl-lib` 5.0.1 if a
+   full Isaac Lab install was run in step 2).
 
 `third_party/whole_body_tracking` is a trimmed copy of [BeyondMimic](https://github.com/HybridRobotics/whole_body_tracking)
 (MIT). It holds the G1 tracking task and the G1 robot description, adapted to Isaac Lab 3.0.

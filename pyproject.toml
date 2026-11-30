@@ -8,12 +8,15 @@ version = "0.1.0"
 description = "Co-optimization of terrain and policy for physics-based humanoid motion imitation"
 readme = "README.md"
 requires-python = ">=3.12"
-# Isaac Sim, Isaac Lab (with isaaclab_newton and isaaclab_rl), Newton, MuJoCo-Warp, Warp and
-# PyTorch come with the Isaac Lab installation; see README.md.
+# Isaac Sim, Isaac Lab (with isaaclab_newton and isaaclab_rl), Newton, MuJoCo-Warp and Warp
+# come with the Isaac Lab installation; see README.md. PyTorch and torchvision are pinned here
+# so pip keeps the CUDA 12.8 build from step 1 when resolving rsl-rl-lib's dependencies.
 dependencies = [
     "numpy",
     "pyyaml",
     "rsl-rl-lib==4.0.1",
+    "torch==2.10.0",
+    "torchvision==0.25.0",
 ]
 
 [tool.setuptools.packages.find]
