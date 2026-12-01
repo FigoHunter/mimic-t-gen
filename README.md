@@ -2,7 +2,7 @@
 
 Training code for **Terrain-as-Mimic: Co-Optimization of Terrain and Policy for Multi-Contact Physics-Based Humanoid Motion Imitation**.
 
-[Code](https://github.com/FigoHunter/mimic-t-gen) · [Training example](#training) · [Project page](https://figohunter.github.io/mimic-t-gen/) · **arXiv (coming soon)**
+[Code](https://github.com/FigoHunter/mimic-t-gen) · [Training example](#training) · [Project page](https://figohunter.github.io/mimic-t-gen/) · [arXiv:2611.41517](https://arxiv.org/abs/2611.41517)
 
 Motion-only recordings of people climbing stairs, stepping onto boxes or sitting down carry no geometry of the scene
 they were recorded in. Mimic-T-Gen recovers an executable terrain for such a clip in physics simulation, without scene
